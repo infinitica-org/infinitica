@@ -4,6 +4,8 @@ import {Cube,Figure,Landscape} from "./art";
 
 import { legalName, pageMetadata } from "./site";
 import { StructuredData } from "./structured-data";
+import { Closing } from "./sections";
+import { values } from "./values";
 
 export const metadata = pageMetadata("/");
 
@@ -17,9 +19,9 @@ const questions = [
 ] as const;
 
 const pillars = [
-  ["AI research","We study how models learn, reason and respond when the information they receive is incomplete."],
-  ["AI engineering","We connect models to data and tools, then test how the whole system responds to missing inputs, conflicting instructions and unexpected results."],
-  ["Product development","We start with a task people find difficult, prototype a way to make it easier and test the idea with the people who would use it."],
+  ["AI research","We study how models learn, reason and respond when the information they receive is incomplete.","/research","Explore our research"],
+  ["AI engineering","We connect models to data and tools, then test how the whole system responds to missing inputs, conflicting instructions and unexpected results.","/engineering","See how we build"],
+  ["Product development","We start with a task people find difficult, prototype a way to make it easier and test the idea with the people who would use it.","/engineering#product","See how we develop products"],
 ];
 
 const research = [
@@ -29,13 +31,6 @@ const research = [
   ["Multimodal intelligence","How can a system reconcile what it reads, sees and hears when those signals disagree?"],
   ["Reasoning & planning","What helps a model revise a plan when a step fails? We’re interested in how systems track progress and recover from mistakes."],
   ["AI safety & evaluation","How can we find the rare failures that averages conceal? We look at ways to test behaviour under changing conditions."],
-];
-
-const values = [
-  ["Research-led","Start with a question we can test."],
-  ["Engineering-first","Build early to find out where an idea breaks."],
-  ["Human-centred","Let the people who will use a system shape its design."],
-  ["Long-term thinking","Design for the person who will maintain it years from now."],
 ];
 
 export default function Home(){
@@ -50,7 +45,7 @@ export default function Home(){
         <h1>Engineering the future <br/>of <em>intelligence.</em></h1>
         <p className="lead">Infinitica is an independent AI engineering and research company based in India. We explore how machines learn, reason and act.</p>
         <div className="actions">
-          <a className="button dark" href="#research">Explore our research <span>↓</span></a>
+          <a className="button dark" href="/research">Explore our research <span>↗</span></a>
           <a className="button light" href="/contact">Partner with us <span>↗</span></a>
         </div>
       </div>
@@ -64,16 +59,18 @@ export default function Home(){
       <p className="label">What we do</p>
       <h2>From research to <em>practice.</em></h2>
       <div className="grid md:grid-cols-3 gap-8">
-        {pillars.map(([title,body],i)=><article key={title}>
-          <div className="art"><Figure index={i}/></div>
+        {pillars.map(([title,body,href,link],i)=><article key={title}>
+          <a className="art" href={href} aria-label={title}><Figure index={i}/></a>
           <h3>{title}</h3><p>{body}</p>
+          <a className="text-link" href={href}>{link} ↗</a>
         </article>)}
       </div>
     </section>
     <section id="research" className="research">
       <div className="shell split">
         <div><p className="label">Research interests</p>
-          <h2>Questions we’re<br/><em>exploring.</em></h2></div>
+          <h2>Questions we’re<br/><em>exploring.</em></h2>
+          <a className="text-link" href="/research#areas">Explore all research areas ↗</a></div>
         <div>{research.map(([title,body],i)=>
           <details name="topic" key={title} open={i===0}>
             <summary>{title}</summary><p>{body}</p>
@@ -89,7 +86,8 @@ export default function Home(){
     </section>
     <section className="shell split about" id="about">
       <div><p className="label">About Infinitica</p><h2>A company built<br/>on <em>curiosity.</em></h2></div>
-      <p>Based in Bengaluru and Salem, India, we bring research and engineering together. A mistake in a prototype can lead to a new research question. An experiment can change how we design the next version.</p>
+      <div><p>Based in Bengaluru and Salem, India, we bring research and engineering together. A mistake in a prototype can lead to a new research question. An experiment can change how we design the next version.</p>
+        <a className="text-link" href="/about">Discover Infinitica ↗</a></div>
     </section>
     <section className="shell split" id="faq">
       <div><p className="label">FAQ</p>
@@ -99,13 +97,8 @@ export default function Home(){
           <summary>{question}</summary><p>{answer}</p>
         </details>)}</div>
     </section>
-    <section id="contact" className="contact text-center">
-      <div className="ornament"><Cube/></div>
-      <h2>Let’s advance <em>intelligence together.</em></h2>
-      <p>Explore research, technology and strategic partnerships with Infinitica.</p>
-      <a className="button dark" href="/contact">Partner with us <span>↗</span></a>
-      <div className="mt-5 text-sm"><a className="hover:underline" href="mailto:hello@infinitica.com">hello@infinitica.com</a></div>
-    </section>
+    <Closing title={<>Let’s advance <em>intelligence together.</em></>}
+      body="Explore research, technology and strategic partnerships with Infinitica."/>
     <Footer/>
   </main>;
 }

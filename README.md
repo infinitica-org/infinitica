@@ -15,7 +15,8 @@ Open http://127.0.0.1:3200. Run `npm run check` for TypeScript checks and `npm r
 
 ## Editing the site
 
-- Page copy, research questions and email links live in `app/page.tsx`.
+- Homepage copy lives in `app/page.tsx`. Research, Engineering and About each have their own `page.tsx` under `app/`.
+- The page hero and closing call to action are shared from `app/sections.tsx`. Company values are in `app/values.ts`.
 - Navigation and the compact logo are in `app/header.tsx`. The original logo is in `public/infinitica.png`.
 - `app/art.tsx` generates the SVG illustrations. Layout, colours and motion settings live in `app/globals.css`.
 

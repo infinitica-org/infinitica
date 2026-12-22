@@ -6,9 +6,9 @@ export default function Footer() {
     <div className="footer-row">
       <Brand/>
       <div className="footer-links">
-        <a href="/#research">Research</a>
-        <a href="/#engineering">Engineering</a>
-        <a href="/#about">About</a>
+        <a href="/research">Research</a>
+        <a href="/engineering">Engineering</a>
+        <a href="/about">About</a>
         <a href="/#faq">FAQ</a>
         <a href="/contact">Partner with us</a>
         <a href="/contact#offices">Offices</a>
