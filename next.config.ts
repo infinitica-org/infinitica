@@ -1,20 +1,11 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  poweredByHeader: false,
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
-    ];
+const config: NextConfig = {
+  async redirects() {
+    return [{ source: "/products", destination: "/contact#enquiry", permanent: false }];
   },
+  devIndicators: false,
+  turbopack: { root: process.cwd() },
 };
 
-export default nextConfig;
+export default config;

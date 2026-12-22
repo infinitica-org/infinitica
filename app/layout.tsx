@@ -1,41 +1,12 @@
-import type { Metadata, Viewport } from "next";
-import { Antonio, Geist_Mono, Manrope, Plus_Jakarta_Sans } from "next/font/google";
-import { SITE, SITE_URL } from "@/lib/site";
+import "@fontsource-variable/dm-sans/index.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({ variable: "--font-plus-jakarta", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const antonio = Antonio({ variable: "--font-antonio", subsets: ["latin"], weight: ["400"] });
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["400", "500", "600"] });
+import { origin } from "./site";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: SITE.title, template: "%s — Infinitica" },
-  description: SITE.description,
-  applicationName: SITE.name,
-  keywords: ["Infinitica", "technology solutions", "research", "engineering", "AI products"],
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", url: "/", siteName: SITE.name, title: SITE.title, description: SITE.description, locale: "en_US" },
-  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
-  robots: { index: true, follow: true },
-  formatDetection: { telephone: false },
-};
+export const metadata = { metadataBase: new URL(origin) };
 
-export const viewport: Viewport = {
-  themeColor: "#07060b",
-  colorScheme: "dark",
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${geistMono.variable} ${antonio.variable} ${manrope.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <html lang="en-IN"><body>{children}</body></html>;
 }

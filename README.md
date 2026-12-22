@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Infinitica
 
-## Getting Started
+AI engineering and research website built with Next.js, TypeScript and Tailwind CSS. Fonts are bundled locally.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use Node.js 22 and npm.
+
+```sh
+npm ci
+npm run dev -- --port 3200
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:3200. Run `npm run check` for TypeScript checks and `npm run build` for the production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing the site
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Page copy, research questions and email links live in `app/page.tsx`.
+- Navigation and the compact logo are in `app/header.tsx`. The original logo is in `public/infinitica.png`.
+- `app/art.tsx` generates the SVG illustrations. Layout, colours and motion settings live in `app/globals.css`.
 
-## Learn More
+## Partnership enquiries
 
-To learn more about Next.js, take a look at the following resources:
+The /contact page opens a prefilled email draft by default. The visitor sends it in their email application.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For direct delivery, set both server-only environment variables in .env.local or the deployment environment and restart the server.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- RESEND_API_KEY is the private Resend API key.
+- PARTNER_FROM_EMAIL is a sender address on a domain verified in Resend.
 
-## Deploy on Vercel
+Enquiries go to hello@infinitica.com with the visitor’s address as Reply-To. The server validates fields, checks a honeypot and limits attempts per server process. Limits reset on restart and are not shared between instances. No database is required.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Search and sharing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Page titles, descriptions and the production origin are defined in `app/site.ts`. Adding a path to the page catalogue also adds it to `/sitemap.xml`.
+- `app/structured-data.tsx` renders JSON-LD. Keep the registered address consistent with the contact and legal pages.
+- The build generates two 1200 × 630 PNGs at `/share/company` and `/share/partner`.
+- The existing privacy policy and terms are served locally at `/privacy` and `/terms`. The legacy `/products` route temporarily redirects to `/contact#enquiry`.
+- After deployment, verify public URLs and social cards on www.infinitica.com, then submit the sitemap to Google Search Console and Bing Webmaster Tools.
