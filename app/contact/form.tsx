@@ -5,9 +5,9 @@ import * as Select from "@radix-ui/react-select";
 import { interests } from "./interests";
 import { sendEnquiry } from "./send";
 
-export default function Enquiry({configured}:{configured:boolean}) {
+export default function Enquiry({configured, initialTopic}:{configured:boolean; initialTopic:string}) {
   const [status,setStatus] = useState("");
-  const [topic,setTopic] = useState("");
+  const [topic,setTopic] = useState(initialTopic);
 
   const [topicError, setTopicError] = useState(false);
 

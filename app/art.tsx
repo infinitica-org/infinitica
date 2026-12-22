@@ -48,3 +48,33 @@ export function Figure({index}:{index:number}) {
     </g>
   </svg>;
 }
+
+export function Stack() {
+  return <svg aria-hidden="true" className="stack" viewBox="0 0 400 330" stroke="currentColor" strokeWidth=".9">
+    {["#d9c5fa","#ffc29d","#ffe3bd","#bdcafa"].reverse().map((fill,i)=>
+      <g key={fill} transform={`translate(200 ${246-i*54})`}>
+        <path d="M-165 0 0 82 165 0 0-82Z" fill={fill} fillOpacity=".82"/>
+        {Array.from({length:7},(_,j)=>{
+          const t=(j+1)/8;
+          return <path key={j} fill="none" opacity=".4" d={`M${-165+165*t} ${82*t} ${165*t} ${-82+82*t}`}/>;
+        })}
+      </g>)}
+  </svg>;
+}
+
+export type Section = "research" | "engineering" | "about";
+
+export function Emblem({section}: {section:Section}) {
+  return <svg viewBox="-48 -48 96 96" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4">
+    {section === "research" ? <g className="orbits">
+      {Array.from({length:6},(_,i)=><ellipse key={i} rx="43" ry="15" transform={`rotate(${30*i})`}/>)}
+      <circle r="5" fill="currentColor"/><circle cx="43" r="3" fill="currentColor"/>
+    </g> : section === "engineering" ? [-1.5,-.5,.5,1.5].map((offset,i)=>
+      <g key={i} transform={`translate(0 ${offset*13})`}>
+        <path className="plate" style={{animationDelay:`${i*.12}s`}} fill={i===1?"currentColor":"#ffe7d7"} d="M-37 0 0 -19 37 0 0 19Z"/>
+      </g>) : [1,.71,.42].map((scale,i)=>
+      <g key={i} transform={`scale(${scale})`}>
+        <path className="rings" style={{animationDelay:`${i*.35}s`}} strokeWidth={1.45/scale} d="M0 -44 38 -22V22L0 44 -38 22V-22Z M0 0 38 -22M0 0 -38 -22M0 0V44"/>
+      </g>)}
+  </svg>;
+}

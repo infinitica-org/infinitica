@@ -3,6 +3,7 @@ import Header from "../header";
 import Footer from "../footer";
 import { Landscape, Figure } from "../art";
 import { Convergence, Skyline } from "./illustrations";
+import { interests } from "./interests";
 import Enquiry from "./form";
 import "./partner.css";
 
@@ -22,7 +23,9 @@ const offices = [
   ["Branch office","Salem","Basement Floor, Sona College Campus, Junction Main Road, Salem – 636005, Tamil Nadu, India"],
 ];
 
-export default async function Contact(){
+export default async function Contact({searchParams}: {searchParams: Promise<{interest?: string | string[]}>}){
+  const {interest} = await searchParams;
+  const topic = interest === "research" ? interests[0] : interest === "technology" ? interests[1] : "";
   await connection();
   const configured=Boolean(process.env.RESEND_API_KEY && process.env.PARTNER_FROM_EMAIL);
   return <main id="home" className="partner">
@@ -53,7 +56,7 @@ export default async function Contact(){
         <p className="label">Partnership enquiry</p>
         <h2>Start a <em>conversation.</em></h2>
         <div className="enquiry-layout">
-          <Enquiry configured={configured}/>
+          <Enquiry initialTopic={topic} configured={configured}/>
           <aside>
             <h3>Direct contact</h3>
             <dl>

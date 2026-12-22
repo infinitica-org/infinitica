@@ -24,7 +24,7 @@ export function StructuredData({ path }: { path: PagePath }) {
     ],
   };
   const page = {
-    "@type": path === "/contact" ? "ContactPage" : "WebPage",
+    "@type": path === "/contact" ? "ContactPage" : path === "/about" ? "AboutPage" : "WebPage",
     "@id": url + "#webpage", url, name: pages[path].title,
     description: pages[path].description, isPartOf: { "@id": website["@id"] },
     ...(path !== "/" && {breadcrumb: {"@id": breadcrumb["@id"]}}),
