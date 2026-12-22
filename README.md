@@ -1,6 +1,6 @@
 # Infinitica
 
-Infinitica is an independent AI engineering and research company based in Bengaluru and Salem, India. Our mission is to make AI dependable when information is scarce or instructions are unclear.
+Website of Infinitica, an independent AI engineering and research company based in India. We work to make AI dependable when information is scarce or instructions are unclear.
 
 This repository holds the source of our website, [infinitica.com](https://www.infinitica.com).
 
