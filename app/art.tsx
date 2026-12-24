@@ -68,7 +68,7 @@ export function Emblem({section}: {section:Section}) {
   return <svg viewBox="-48 -48 96 96" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4">
     {section === "research" ? <g className="orbits">
       {Array.from({length:6},(_,i)=><ellipse key={i} rx="43" ry="15" transform={`rotate(${30*i})`}/>)}
-      <circle r="5" fill="currentColor"/><circle cx="43" r="3" fill="currentColor"/>
+      <circle r="5" fill="currentColor"/>
     </g> : section === "engineering" ? [-1.5,-.5,.5,1.5].map((offset,i)=>
       <g key={i} transform={`translate(0 ${offset*13})`}>
         <path className="plate" style={{animationDelay:`${i*.12}s`}} fill={i===1?"currentColor":"#ffe7d7"} d="M-37 0 0 -19 37 0 0 19Z"/>
