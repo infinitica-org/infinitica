@@ -1,7 +1,8 @@
 "use server";
 
 import { Resend } from "resend";
-import { interests } from "./interests";
+import { enquiryEmail } from "./email";
+import { enquiryAddress, interests } from "./interests";
 
 const attempts = new Map<string, number[]>();
 
@@ -36,10 +37,9 @@ export async function sendEnquiry(data: FormData) {
   try {
     const result = await new Resend(RESEND_API_KEY).emails.send({
       from: PARTNER_FROM_EMAIL,
-      to: "hello@infinitica.com",
+      to: enquiryAddress,
       replyTo: email,
-      subject: "Infinitica | " + topic,
-      text: [name, email, company, role, "", message].join("\n"),
+      ...enquiryEmail({name, email, topic, company, role, message}),
     });
     return result.data?.id ? "sent" : "unavailable";
   } catch {

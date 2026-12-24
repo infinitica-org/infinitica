@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import * as Select from "@radix-ui/react-select";
-import { interests } from "./interests";
+import { enquiryAddress, interests } from "./interests";
 import { sendEnquiry } from "./send";
 
 export default function Enquiry({configured, initialTopic}:{configured:boolean; initialTopic:string}) {
@@ -17,7 +17,7 @@ export default function Enquiry({configured, initialTopic}:{configured:boolean; 
     const data = new FormData(form);
     if (!configured) {
       const body = ["message","name","email","company","role"].map(k=>data.get(k)).filter(Boolean).join("\n\n");
-      window.location.href = "mailto:hello@infinitica.com?subject=" + encodeURIComponent(topic) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:" + enquiryAddress + "?subject=" + encodeURIComponent(topic) + "&body=" + encodeURIComponent(body);
       setStatus("draft");
       return;
     }
@@ -85,8 +85,8 @@ export default function Enquiry({configured, initialTopic}:{configured:boolean; 
       {status==="sent" && "Thank you. Your enquiry has been submitted."}
       {status==="invalid" && "Please check your name, email, interest and message."}
       {status==="limited" && "Too many attempts. Please try again in 10 minutes."}
-      {status==="draft" && "Send the draft in your email app. If it didn’t open, email hello@infinitica.com directly."}
-      {status==="unavailable" && "We couldn’t submit your enquiry. Please email hello@infinitica.com directly."}
+      {status==="draft" && `Send the draft in your email app. If it didn’t open, email ${enquiryAddress} directly.`}
+      {status==="unavailable" && `We couldn’t submit your enquiry. Please email ${enquiryAddress} directly.`}
     </div>
   </form>;
 }

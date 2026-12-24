@@ -47,7 +47,7 @@ For direct delivery, set both server-only environment variables in .env.local or
 - RESEND_API_KEY is the private Resend API key.
 - PARTNER_FROM_EMAIL is a sender address on a domain verified in Resend.
 
-Enquiries go to hello@infinitica.com with the visitor’s address as Reply-To. The server validates fields, checks a honeypot and limits attempts per server process. Limits reset on restart and are not shared between instances. No database is required.
+Enquiries go to the address in `app/contact/interests.ts`, with the visitor’s address as Reply-To. The email template is in `app/contact/email.ts`. The server validates fields, checks a honeypot and limits attempts per server process. Limits reset on restart and are not shared between instances. No database is required.
 
 ### Search and sharing
 

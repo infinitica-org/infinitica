@@ -1,3 +1,5 @@
+export const enquiryAddress = "josh@infinitica.com";
+
 export const interests = [
   "Research collaboration",
   "Technology partnership",
